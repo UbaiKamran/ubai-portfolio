@@ -1,15 +1,42 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const SITE_TITLE = "Ubai Mughal — AI/ML Engineer";
+const SITE_DESCRIPTION =
+  "AI/ML Engineer building RAG pipelines and LLM applications. BS Artificial Intelligence @ UET Lahore.";
+const SITE_URL = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://ubai-mughal-portfollio.vercel.app")
+);
+
 export const metadata: Metadata = {
-  title: "Ubai Mughal — AI/ML Engineer",
-  description: "Personal portfolio of Ubai Mughal. AI/ML Engineer specializing in production-grade RAG systems, LLM applications, and intelligent architectures.",
+  metadataBase: SITE_URL,
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: ["Ubai Mughal", "AI Engineer", "Machine Learning", "RAG Pipelines", "LLM Applications", "Portfolio"],
   authors: [{ name: "Ubai Mughal" }],
   openGraph: {
-    title: "Ubai Mughal — AI/ML Engineer",
-    description: "Personal portfolio of Ubai Mughal. Building production-grade RAG systems and LLM applications.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Ubai Mughal",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+      },
+    ],
+    locale: "en_US",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og-image.png"],
   },
 };
 
