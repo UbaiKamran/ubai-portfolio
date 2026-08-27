@@ -1,10 +1,15 @@
 "use client";
 
-import React, { useState, FormEvent } from "react";
+import React, { useEffect, useState, FormEvent } from "react";
 
 type FormStatus = "idle" | "sending" | "success" | "error";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ACCESS_KEY = "a96d7863-ee1d-47fd-bb02-6938c4a1e5c7";
+const SUCCESS_VISIBLE_MS = 4500;
+
+const INPUT_CLASS =
+  "w-full px-5 py-3 rounded-full bg-white border border-[#0a0f18]/15 font-sans text-sm text-[#0a0f18] placeholder:text-[#607d9b]/70 outline-none transition-colors duration-200 focus:border-[#2540e8]";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -17,6 +22,12 @@ export function ContactForm() {
     email?: string;
     message?: string;
   }>({});
+
+  useEffect(() => {
+    if (status !== "success") return;
+    const timeout = window.setTimeout(() => setStatus("idle"), SUCCESS_VISIBLE_MS);
+    return () => window.clearTimeout(timeout);
+  }, [status]);
 
   const validate = () => {
     const errors: { name?: string; email?: string; message?: string } = {};
@@ -43,7 +54,6 @@ export function ContactForm() {
     e.preventDefault();
 
     if (status === "sending") return;
-
     if (!validate()) return;
 
     setStatus("sending");
@@ -57,7 +67,7 @@ export function ContactForm() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "YOUR_ACCESS_KEY_HERE",
+          access_key: ACCESS_KEY,
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
@@ -85,12 +95,9 @@ export function ContactForm() {
     }
   };
 
-  const inputBase =
-    "w-full px-5 py-3 rounded-full bg-[#edf5ff] border border-[#0a0f18]/15 font-sans text-sm text-[#0a0f18] placeholder:text-[#607d9b]/70 outline-none transition-colors duration-200 focus:border-[#2540e8]";
-
   return (
     <form onSubmit={handleSubmit} noValidate className="mb-8 sm:mb-10 max-w-[54ch]">
-      <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" readOnly />
+      <input type="hidden" name="access_key" value={ACCESS_KEY} readOnly />
       <input
         type="checkbox"
         name="botcheck"
@@ -103,7 +110,10 @@ export function ContactForm() {
 
       <div className="space-y-4">
         <div>
-          <label htmlFor="contact-name" className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5">
+          <label
+            htmlFor="contact-name"
+            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+          >
             Name
           </label>
           <input
@@ -115,7 +125,7 @@ export function ContactForm() {
               setName(e.target.value);
               if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
             }}
-            className={inputBase}
+            className={INPUT_CLASS}
             aria-invalid={!!fieldErrors.name}
             aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
           />
@@ -127,7 +137,10 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5">
+          <label
+            htmlFor="contact-email"
+            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+          >
             Email
           </label>
           <input
@@ -139,7 +152,7 @@ export function ContactForm() {
               setEmail(e.target.value);
               if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
             }}
-            className={inputBase}
+            className={INPUT_CLASS}
             aria-invalid={!!fieldErrors.email}
             aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
           />
@@ -151,7 +164,10 @@ export function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-message" className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5">
+          <label
+            htmlFor="contact-message"
+            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+          >
             Message
           </label>
           <textarea
@@ -163,7 +179,7 @@ export function ContactForm() {
               setMessage(e.target.value);
               if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
             }}
-            className={`${inputBase} rounded-2xl resize-y min-h-[120px]`}
+            className={`${INPUT_CLASS} rounded-2xl resize-y min-h-[120px]`}
             aria-invalid={!!fieldErrors.message}
             aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
           />
