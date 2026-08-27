@@ -2,7 +2,7 @@
 
 A full-screen, interactive personal portfolio built to showcase work in Generative AI, Machine Learning, and Deep Learning — with a focus on Large Language Model applications and Retrieval-Augmented Generation systems.
 
-Live site: https://your-deployment-url.vercel.app
+Live site: https://ubai-portfollio.vercel.app/
 
 ---
 
