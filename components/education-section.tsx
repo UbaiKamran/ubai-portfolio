@@ -26,7 +26,7 @@ const EDUCATION_RECORD: EducationItem[] = [
     degree: "Bachelor of Science in Artificial Intelligence",
     institution: "University of Engineering & Technology (UET) Lahore",
     duration: "2025–2029 (In Progress)",
-    result: "3rd Semester · CGPA 3.2 (approx)",
+    result: "4 Semesters Completed · CGPA 3.3+",
     status: "Active",
     isActive: true,
   },
