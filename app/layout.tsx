@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-const SITE_TITLE = "Ubai Mughal — AI/ML Engineer";
+const SITE_TITLE = "Ubai Kamran — AI/ML Engineer";
 const SITE_DESCRIPTION =
   "AI/ML Engineer building RAG pipelines and LLM applications. BS Artificial Intelligence @ UET Lahore.";
 const SITE_URL = new URL(
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  keywords: ["Ubai Mughal", "AI Engineer", "Machine Learning", "RAG Pipelines", "LLM Applications", "Portfolio"],
-  authors: [{ name: "Ubai Mughal" }],
+  keywords: ["Ubai Kamran", "AI Engineer", "Machine Learning", "RAG Pipelines", "LLM Applications", "Portfolio"],
+  authors: [{ name: "Ubai Kamran" }],
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    siteName: "Ubai Mughal",
+    siteName: "Ubai Kamran",
     images: [
       {
         url: "/og-image.png",

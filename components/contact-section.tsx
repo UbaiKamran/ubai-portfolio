@@ -64,7 +64,7 @@ export function ContactSection() {
       ref={sectionRef}
       id="contact"
       className="bg-[#ffffff] relative overflow-hidden reveal-on-scroll border-t border-[#a5c3e1]/30"
-      aria-label="Contact Ubai Mughal"
+      aria-label="Contact Ubai Kamran"
     >
       {/* Visual Texture: Faint Architectural Ring Motif */}
       <div className="absolute -right-20 -bottom-20 w-[450px] h-[450px] rounded-full border border-[#a5c3e1]/20 pointer-events-none opacity-50" />
@@ -117,7 +117,7 @@ export function ContactSection() {
               <a
                 href="mailto:ubaimughal186@gmail.com"
                 className="inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#2540e8] hover:bg-[#1e34d0] text-white font-mono text-xs normal-case tracking-wide shadow-[0_8px_24px_rgba(37,64,232,0.28)] hover:shadow-[0_12px_32px_rgba(37,64,232,0.40)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
-                aria-label="Send email to Ubai Mughal"
+                aria-label="Send email to Ubai Kamran"
               >
                 <Mail className="w-4 h-4 text-white/90" />
                 <span className="font-medium tracking-wide lowercase">ubaimughal186@gmail.com</span>
@@ -129,7 +129,7 @@ export function ContactSection() {
                 href="/cv.pdf"
                 download
                 className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-white hover:bg-slate-50 text-[#0a0f18] font-mono text-xs uppercase tracking-wider border border-[#94b3d1]/60 shadow-[0_4px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group"
-                aria-label="Download Ubai Mughal CV"
+                aria-label="Download Ubai Kamran CV"
               >
                 <FileText className="w-4 h-4 text-[#2540e8]" />
                 <span className="font-medium">Download CV</span>
@@ -190,7 +190,7 @@ export function ContactSection() {
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-[#2540e8]" />
           <span className="font-mono text-[11px] text-[#0a0f18] font-medium tracking-wider">
-            © 2026 UBAI MUGHAL
+            © 2026 UBAI KAMRAN
           </span>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#607d9b]">

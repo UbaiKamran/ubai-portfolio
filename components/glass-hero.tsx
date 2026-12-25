@@ -220,7 +220,7 @@ export function GlassHero() {
     <section
       ref={containerRef}
       id="hero"
-      aria-label="Ubai Mughal Portfolio Hero"
+      aria-label="Ubai Kamran Portfolio Hero"
       onPointerMove={handlePointerMove}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
@@ -238,7 +238,7 @@ export function GlassHero() {
         <div className="hero-layer-desktop absolute inset-0 w-full h-full">
           <Image
             src="/images/base-desktop.webp"
-            alt="Ubai Mughal Editorial Portrait Base"
+            alt="Ubai Kamran Editorial Portrait Base"
             fill
             priority
             sizes="100vw"
@@ -250,7 +250,7 @@ export function GlassHero() {
         <div className="hero-layer-mobile absolute inset-0 w-full h-full">
           <Image
             src="/images/base-mobile.webp"
-            alt="Ubai Mughal Editorial Portrait Base Mobile"
+            alt="Ubai Kamran Editorial Portrait Base Mobile"
             fill
             priority
             sizes="100vw"
@@ -277,7 +277,7 @@ export function GlassHero() {
         <div className="hero-layer-desktop absolute inset-0 w-full h-full">
           <Image
             src="/images/reveal-desktop.webp"
-            alt="Ubai Mughal Liquid-Glass Anatomical Reveal"
+            alt="Ubai Kamran Liquid-Glass Anatomical Reveal"
             fill
             priority
             sizes="100vw"
@@ -289,7 +289,7 @@ export function GlassHero() {
         <div className="hero-layer-mobile absolute inset-0 w-full h-full">
           <Image
             src="/images/reveal-mobile.webp"
-            alt="Ubai Mughal Liquid-Glass Anatomical Reveal Mobile"
+            alt="Ubai Kamran Liquid-Glass Anatomical Reveal Mobile"
             fill
             priority
             sizes="100vw"
@@ -361,7 +361,7 @@ export function GlassHero() {
 
       {/* =========================================================================
           LAYER 5: NAVIGATION (Top Bar)
-          Logo/wordmark "UBAI MUGHAL" (left), Links "Work", "About", "Contact" (right)
+          Logo/wordmark "UBAI KAMRAN" (left), Links "Work", "About", "Contact" (right)
           ========================================================================= */}
       <header className="relative z-40 w-full px-4 sm:px-10 lg:px-12 pt-4 sm:pt-6 flex items-center justify-between pointer-events-auto">
         {/* Logo / Wordmark */}
@@ -370,7 +370,7 @@ export function GlassHero() {
           className="group inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-[#a5c3e1]/40 shadow-sm font-mono text-xs sm:text-sm font-semibold tracking-widest text-ink hover:text-tech-blue transition-colors uppercase"
         >
           <span className="w-2 h-2 rounded-full bg-ink group-hover:bg-tech-blue transition-colors" />
-          <span>UBAI MUGHAL</span>
+          <span>UBAI KAMRAN</span>
         </a>
 
         {/* Center Live Status Pill (Responsive) */}
@@ -447,7 +447,7 @@ export function GlassHero() {
 
           {/* Headline (Albert Sans, Bold) */}
           <h1 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-ink tracking-tight leading-[1.1] mb-2 sm:mb-2.5">
-            Ubai Mughal
+            Ubai Kamran
           </h1>
 
           {/* Subheadline */}

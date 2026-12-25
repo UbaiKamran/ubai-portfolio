@@ -1,4 +1,4 @@
-# Ubai Mughal — Portfolio
+# Ubai Kamran — Portfolio
 
 A full-screen, interactive personal portfolio built to showcase work in Generative AI, Machine Learning, and Deep Learning — with a focus on Large Language Model applications and Retrieval-Augmented Generation systems.
 
@@ -144,7 +144,7 @@ To deploy a fork or a new instance:
 
 ## Author
 
-**Ubai Mughal**
+**Ubai Kamran**
 AI/ML Engineer — BS Artificial Intelligence, University of Engineering and Technology, Lahore
 
 Email: ubaimughal186@gmail.com

@@ -28,7 +28,7 @@ export function AboutSection() {
       ref={sectionRef}
       id="about"
       className="bg-[#ffffff] relative overflow-hidden reveal-on-scroll border-t border-[#a5c3e1]/30"
-      aria-label="About Ubai Mughal"
+      aria-label="About Ubai Kamran"
     >
       {/* Visual Texture: Faint Architectural Ring Motif echoing Hero */}
       <div className="absolute -right-24 -top-24 w-[420px] h-[420px] rounded-full border border-[#a5c3e1]/20 pointer-events-none opacity-60" />
@@ -76,7 +76,7 @@ export function AboutSection() {
                 className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#2540e8] font-semibold select-none whitespace-nowrap"
                 style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
               >
-                UBAI MUGHAL — AI/ML ENGINEER &amp; ARCHITECT
+                UBAI KAMRAN — AI/ML ENGINEER &amp; ARCHITECT
               </span>
             </div>
           </div>
@@ -84,7 +84,7 @@ export function AboutSection() {
           {/* Right: Editorial Prose (Pure Personal Introduction) */}
           <div className="max-w-[72ch]">
             <p className="font-sans text-lg sm:text-xl text-[#0a0f18] font-semibold leading-[1.75] mb-8 tracking-[-0.01em]">
-              I am Ubai Mughal — an AI/ML Engineer dedicated to engineering robust Generative AI systems, Machine Learning models, and Deep Learning architectures, with specialized expertise in Large Language Model (LLM) applications and Retrieval-Augmented Generation (RAG) pipelines.
+              I am Ubai Kamran — an AI/ML Engineer dedicated to engineering robust Generative AI systems, Machine Learning models, and Deep Learning architectures, with specialized expertise in Large Language Model (LLM) applications and Retrieval-Augmented Generation (RAG) pipelines.
             </p>
 
             <p className="font-sans text-[1.0625rem] sm:text-[1.125rem] text-[#334155] leading-[1.85] mb-8 tracking-[-0.01em]">
