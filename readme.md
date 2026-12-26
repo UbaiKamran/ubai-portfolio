@@ -1,158 +1,52 @@
-# Ubai Kamran — Portfolio
+# Ubai Kamran: portfolio
 
-A full-screen, interactive personal portfolio built to showcase work in Generative AI, Machine Learning, and Deep Learning — with a focus on Large Language Model applications and Retrieval-Augmented Generation systems.
+My personal site. Move your cursor (or a finger) over the portrait and it turns to glass. Below it are my background, skills, projects, certificates and a contact form.
 
 Live site: https://ubai-portfollio.vercel.app/
 
----
+## Built with
 
-## Overview
+Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 3. The contact form posts to [Web3Forms](https://web3forms.com), so there is no backend. The site is hosted on Vercel.
 
-The site is a single-page application composed of six sections, each rendered as an independent component and assembled in `app/page.tsx`. The design language is editorial and technical: a pale-blue paper background, near-black ink typography, a single accent color used sparingly, and a monospace type system reserved for labels and metadata.
+There are no animation or UI libraries. The hero lens is about 200 lines of plain browser code in `components/hero-lens.tsx`.
 
-The centerpiece is an interactive hero section that reveals a "liquid-glass anatomical" portrait layer through a soft circular mask that follows the cursor on desktop and touch drag on mobile.
+## Run it
 
----
-
-## Tech Stack
-
-| Layer     | Technology                                                          |
-| --------- | ------------------------------------------------------------------- |
-| Framework | Next.js 14 (App Router)                                             |
-| Language  | TypeScript                                                          |
-| Styling   | Tailwind CSS + custom CSS variables                                 |
-| Fonts     | Albert Sans (display and body), Fragment Mono (labels and metadata) |
-| Images    | `next/image` with WebP assets                                       |
-| Forms     | Web3Forms (client-side, no backend required)                        |
-| Hosting   | Vercel                                                              |
-
-No animation libraries, state management libraries, or UI component libraries are used. Interactivity is handled with native browser APIs (`requestAnimationFrame`, `IntersectionObserver`, pointer and touch events) to keep the bundle size minimal.
-
----
-
-## Project Structure
-
-```
-├── app/
-│   ├── globals.css          Global styles, CSS variables, resets
-│   ├── layout.tsx           Root layout, metadata, font loading
-│   └── page.tsx             Assembles all sections
-│
-├── components/
-│   ├── glass-hero.tsx        Hero — interactive dual-layer reveal
-│   ├── about-section.tsx     Personal introduction
-│   ├── education-section.tsx Academic timeline
-│   ├── skills-section.tsx    Technical skills, grouped by category
-│   ├── work-section.tsx      Featured and archived projects
-│   └── contact-section.tsx   Contact details and message form
-│
-├── public/
-│   ├── cv.pdf
-│   └── images/
-│       ├── base-desktop.webp
-│       ├── base-mobile.webp
-│       ├── reveal-desktop.webp
-│       └── reveal-mobile.webp
-│
-├── tailwind.config.ts
-├── next.config.mjs
-└── package.json
-```
-
----
-
-## Sections
-
-**Hero** — Introduces the site with an interactive reveal effect. Starts as a high-key editorial portrait and reveals an anatomical variant through a cursor- or touch-driven mask. Runs a single automatic reveal sweep on load so the interaction is discoverable, then hands control to the visitor.
-
-**About** — A direct, first-person statement covering focus areas and build philosophy.
-
-**Education** — A chronological academic timeline covering Intermediate and undergraduate study.
-
-**Skills** — Technical capabilities grouped into six categories: Generative AI and LLMs, Machine Learning and Deep Learning, Frameworks and Tools, Languages, Web and Production Systems, and Computer Science Foundations.
-
-**Work** — Three featured projects with detailed descriptions and stack breakdowns, followed by a compact list of additional projects.
-
-**Contact** — Direct contact information alongside a working message form powered by Web3Forms.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18 or later
-- npm
-
-### Installation
+You need Node.js 20.9 or newer.
 
 ```bash
 npm install
-```
-
-### Development
-
-```bash
-npm run dev
-```
-
-The site runs at `http://localhost:3000`.
-
-To test on a mobile device on the same network:
-
-```bash
-npm run dev -- -H 0.0.0.0
-```
-
-Then visit `http://<your-local-ip>:3000` from the device.
-
-### Production Build
-
-```bash
+npm run dev        # http://localhost:3000
+npm run typecheck
 npm run build
-npm run start
 ```
 
----
+## Where things are
 
-## Configuration
+| To change | Edit |
+|---|---|
+| Projects, their descriptions and links | `lib/projects.ts` |
+| Name, email, phone, social links, site address | `lib/site.ts` |
+| About text | `components/about-section.tsx` |
+| Education and experience | `components/education-section.tsx` |
+| Skills | `components/skills-section.tsx` |
+| Certificates | `lib/certificates.ts`, with files in `public/certificates` |
+| Scroll animations | `app/globals.css`, under "Scroll motion" |
+| Colours and font | `tailwind.config.ts`, `app/layout.tsx` |
+| Contact form and its Web3Forms key | `components/contact-form.tsx` |
+| CV | `public/cv.pdf` |
+| Image shown when the link is shared | `app/opengraph-image.jpg` |
 
-### Contact Form
+## Hero images
 
-The contact form submits directly to Web3Forms without a backend. To enable it:
+There are two pairs in `public/images`: `base-*` (the portrait) and `reveal-*` (the glass version). The two images in a pair must be the same size and line up exactly, because the lens shows one through the other. Phones and upright tablets use the `mobile` pair; everything else uses the `desktop` pair.
 
-1. Generate an access key at https://web3forms.com using the deployed site URL.
-2. Add the key to the hidden `access_key` field in `components/contact-section.tsx`.
-
-### Images
-
-Hero images are provided in matched desktop (16:9) and mobile (9:16) pairs. The base and reveal image in each pair must remain pixel-aligned, since the mask relies on both layers occupying identical positions.
-
----
+If you replace them with a different crop, update the face position at the top of `components/hero-lens.tsx`, which is where the lens comes to rest.
 
 ## Deployment
 
-The project is deployed on Vercel, connected directly to this GitHub repository. Every push to the main branch triggers an automatic build and redeploy.
+Every push to `main` is built and deployed by Vercel. The site address defaults to the one in `lib/site.ts`; set `NEXT_PUBLIC_SITE_URL` to override it.
 
-To deploy a fork or a new instance:
+## Licence
 
-1. Push the repository to GitHub.
-2. Import the repository in Vercel.
-3. Vercel detects the Next.js configuration automatically — no additional setup is required.
-
----
-
-## Author
-
-**Ubai Kamran**
-AI/ML Engineer — BS Artificial Intelligence, University of Engineering and Technology, Lahore
-
-Email: ubaimughal186@gmail.com
-GitHub: https://github.com/UbaiKamran
-LinkedIn: https://www.linkedin.com/in/ubai-kamran
-
----
-
-## License
-
-This project is a personal portfolio and is not licensed for reuse or redistribution.
+© 2026 Ubai Kamran. Not licensed for reuse.

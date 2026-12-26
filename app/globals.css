@@ -1,153 +1,555 @@
-@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300..900;1,300..900&family=Fragment+Mono:ital@0;1&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg-paper: #edf5ff;
-  --color-ink: #0a0f18;
-  --color-ink-muted: #334155;
-  --grid-line: rgba(165, 195, 225, 0.35);
-  --primary-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --font-albert: 'Albert Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: #c70f1f;
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .wrap {
+    @apply w-full max-w-[84rem] mx-auto px-5 sm:px-10 lg:px-14;
+  }
+
+  .title {
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    font-weight: 640;
+    font-stretch: 112%;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+    font-weight: 620;
+    font-stretch: 108%;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full px-6 min-h-12 text-base font-semibold transition-colors duration-200;
+  }
+
+  .btn-ink {
+    @apply bg-ink text-white hover:bg-hoodie;
+  }
+
+  .btn-red {
+    @apply bg-hoodie text-white hover:bg-ink;
+  }
+
+  .link {
+    @apply font-semibold underline decoration-2 underline-offset-[0.3em] transition-colors duration-200;
+    text-decoration-color: #c70f1f;
+  }
+
+  .link:hover {
+    @apply text-hoodie;
+  }
+
+  .nav-link {
+    @apply relative inline-flex min-h-11 items-center px-4 font-semibold;
+  }
+
+  .nav-link::after {
+    @apply absolute inset-x-4 bottom-1.5 h-0.5 origin-left scale-x-0 bg-hoodie transition-transform duration-500 ease-lens;
+    content: "";
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    @apply scale-x-100;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-3 z-50 -translate-y-20 rounded-full bg-ink px-5 py-3 font-semibold text-white;
+  }
+
+  .skip-link:focus {
+    @apply translate-y-0;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  max-width: 100vw;
-  background-color: var(--bg-paper);
-  color: var(--color-ink);
-  font-family: var(--font-albert);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Scoped hero utility */
-.hero-container {
-  height: 100dvh;
-  min-height: 100dvh;
-  max-height: 100dvh;
-  width: 100%;
-  max-width: 100vw;
-  min-width: 320px;
+/* ---------------------------------------------------------------- Hero lens
+   The glass portrait sits inside a round window with a fixed soft mask. Moving
+   the lens moves the window one way and the portrait the other, so only
+   transforms change and the browser never repaints the mask. */
+.hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  /* pan-y: native vertical scroll; JS still reads touchmove for the mask */
+  height: 100svh;
+  min-height: 36rem;
+  container-type: size;
   touch-action: pan-y;
+  background: #bbc6d8;
 }
 
-/* Breakpoint & Aspect Ratio Rules for Pixel-Aligned Base/Reveal Pairs:
-   1. ≥768px: Desktop pair (16:9)
-   2. <768px portrait: Mobile pair (9:16)
-   3. <768px landscape: Desktop pair (16:9)
-   4. iPad-portrait (768px-1024px portrait): defaults to Desktop pair
-*/
-.hero-layer-desktop {
-  display: none;
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
 }
 
-.hero-layer-mobile {
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .hero-layer-desktop {
-    display: block !important;
-  }
-  .hero-layer-mobile {
-    display: none !important;
-  }
-}
-
-@media (max-width: 767px) and (orientation: landscape) {
-  .hero-layer-desktop {
-    display: block !important;
-  }
-  .hero-layer-mobile {
-    display: none !important;
-  }
-}
-
-@media (max-width: 767px) and (orientation: portrait) {
-  .hero-layer-desktop {
-    display: none !important;
-  }
-  .hero-layer-mobile {
-    display: block !important;
-  }
-}
-
-/* Technical Grid Pattern */
-.bg-tech-grid {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(165, 195, 225, 0.3) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(165, 195, 225, 0.3) 1px, transparent 1px);
-}
-
-/* Micro-Interactions: Lightweight Scroll Reveal */
-.reveal-on-scroll {
+.lens {
+  --r: 135px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--r) * 2);
+  height: calc(var(--r) * 2);
+  overflow: hidden;
+  pointer-events: none;
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.3s;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 45%, rgba(0, 0, 0, 0.75) 75%, transparent);
+  mask-image: radial-gradient(circle closest-side, #000 45%, rgba(0, 0, 0, 0.75) 75%, transparent);
 }
 
-.reveal-on-scroll.is-revealed {
+.lens[data-ready="true"] {
   opacity: 1;
-  transform: translateY(0);
-}
-
-/* Animated horizontal divider line */
-.line-reveal {
-  transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-.line-reveal.is-revealed {
-  transform: scaleX(1);
+.lens-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 100cqh;
 }
 
-/* Animated accent underline */
-.accent-underline-hover {
+.lens[data-ready="true"] .lens-inner {
+  will-change: transform;
+}
+
+.reticle {
+  display: none;
+}
+
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(280px, 50vmin, 640px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-ring::after {
+  content: "";
+  position: absolute;
+  inset: 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  animation: ring 45s linear infinite;
+}
+
+@keyframes ring {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* On tall screens the copy sits on the hoodie. This evens out the cloth behind it
+   and always starts just above the text, so it stays clear of the face. */
+.hero-shade {
+  position: absolute;
+  inset: -5rem 0 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(163, 10, 22, 0), rgba(163, 10, 22, 0.94) 7rem);
+}
+
+@media (min-width: 768px) {
+  .lens {
+    --r: 170px;
+  }
+}
+
+@media (min-width: 640px) and (orientation: landscape) {
+  .hero {
+    min-height: 26rem;
+  }
+
+  .hero-photo {
+    object-position: 50% 50%;
+  }
+
+  .hero-shade {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .reticle[data-ready="true"] {
+    display: block;
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+  }
+}
+
+/* ------------------------------------------------------- Project "inside" view */
+/* Closed, it takes no space. Open, the frame grows if the text needs more room. */
+.inside {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0 at var(--x) var(--y));
+  visibility: hidden;
+  transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.7s;
+}
+
+.inside[data-open="true"] {
   position: relative;
+  clip-path: circle(150% at var(--x) var(--y));
+  visibility: visible;
+  transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+/* -------------------------------------------------------------- Scroll motion
+   Hidden starting states apply only when scripts run and motion is welcome,
+   so the page is always readable without either. */
+.orbit {
+  position: absolute;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit::after {
+  content: "";
+  position: absolute;
+  inset: 2.5rem;
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  animation: ring 60s linear infinite;
+}
+
+.rule {
+  position: relative;
+}
+
+.rule::before,
+.rule:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.25;
+  transform-origin: left;
+}
+
+.rule:last-child::after {
+  inset: auto 0 0;
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.word-in {
   display: inline-block;
 }
 
-.accent-underline-hover::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background-color: #2540e8;
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.timeline {
+  position: relative;
+  padding-left: 2.75rem;
 }
 
-.group:hover .accent-underline-hover::after,
-.accent-underline-hover:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.timeline::before,
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.6rem;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.timeline::after {
+  background: #ff5460;
+  transform-origin: top;
+}
+
+.timeline li {
+  position: relative;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: -2.75rem;
+  top: 0.4rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid #ff5460;
+  border-radius: 50%;
+  background: #ff5460;
+  box-shadow: inset 0 0 0 3px #151a2d;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Default: comes into focus, like a lens finding its subject. */
+  [data-reveal=""],
+  [data-reveal="true"],
+  [data-reveal="stop"] {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(1.5rem);
+    transition: opacity 0.9s, filter 0.9s, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal="stop"] {
+    transform: none;
+  }
+
+  [data-reveal="stop"]::before {
+    scale: 0;
+    transition: scale 0.7s 0.25s cubic-bezier(0.34, 1.7, 0.5, 1);
+  }
+
+  [data-reveal="title"] .word-in {
+    transform: translateY(115%) rotate(4deg);
+    transform-origin: left;
+    transition: transform 1s calc(var(--i) * 70ms) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* Pictures open through a round lens. */
+  [data-reveal="lens"] > * {
+    clip-path: circle(9% at 50% 50%);
+    scale: 0.94;
+    transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.15, 1), scale 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal="row"]::before,
+  [data-reveal="row"]::after {
+    transform: scaleX(0);
+    transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-reveal="row"] > * {
+    opacity: 0;
+    transition: opacity 0.8s 0.15s;
+  }
+
+  [data-reveal="row"] .focus-in {
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.6s calc(0.2s + var(--i) * 60ms), filter 0.6s calc(0.2s + var(--i) * 60ms);
+  }
+
+  [data-reveal][data-shown],
+  [data-reveal][data-shown] .focus-in,
+  [data-reveal="row"][data-shown] > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  [data-reveal="title"][data-shown] .word-in,
+  [data-reveal="row"][data-shown]::before,
+  [data-reveal="row"][data-shown]::after {
+    transform: none;
+  }
+
+  [data-reveal="stop"][data-shown]::before {
+    scale: 1;
+  }
+
+  [data-reveal="lens"][data-shown] > * {
+    clip-path: circle(75% at 50% 50%);
+    scale: 1;
+  }
+
+  /* Certificates slide up into their mats. */
+  [data-reveal="mat"] .sheet {
+    transform: translateY(105%) rotate(3deg);
+    transition-duration: 1.2s;
+  }
+
+  [data-reveal="mat"][data-shown] .sheet {
+    transform: none;
+  }
+
+  .certificate:hover [data-reveal="mat"][data-shown] .sheet {
+    transform: translateY(-5%);
+    transition-duration: 0.8s;
+  }
+
+  /* Tied to the scroll position where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .scroll-text {
+      view-timeline: --text block;
+    }
+
+    .scroll-text span {
+      animation: ink linear both;
+      animation-timeline: --text;
+      animation-range: cover calc(12% + var(--n) * 30%) cover calc(22% + var(--n) * 30%);
+    }
+
+    .timeline::after {
+      animation: draw linear both;
+      animation-timeline: view(block);
+      animation-range: cover 18% cover 62%;
+    }
+
+    .orbit {
+      animation: drift linear both;
+      animation-timeline: view(block);
+    }
+  }
+}
+
+@keyframes ink {
+  from {
+    opacity: 0.62;
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(6rem) scale(0.85);
+  }
+
+  to {
+    transform: translateY(-6rem) scale(1.1);
+  }
+}
+
+/* --------------------------------------------------------------- Certificates
+   Each document stands in a mat of the same size and runs off its lower edge,
+   so a wide certificate and a tall letter sit level. Hover pulls it up. */
+.mat {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 1rem;
+  background: #bbc6d8;
+}
+
+.mat::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+
+.sheet {
+  position: absolute;
+  left: 13%;
+  top: 11%;
+  width: 74%;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 1.25rem 2.5rem -0.75rem rgba(21, 26, 45, 0.45);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.certificate:hover .sheet {
+  transform: translateY(-5%);
+}
+
+/* ----------------------------------------------------------- Certificate view */
+.certificate-dialog {
+  width: min(60rem, 94vw);
+  max-width: none;
+  max-height: 92svh;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 1rem;
+  background: #f7f9fc;
+  color: #151a2d;
+}
+
+.certificate-dialog::backdrop {
+  background: rgba(21, 26, 45, 0.8);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .certificate-dialog[open] {
+    animation: lens-open 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .certificate-dialog[open]::backdrop {
+    animation: fade-in 0.3s;
+  }
+}
+
+@keyframes lens-open {
+  from {
+    clip-path: circle(0 at 50% 45%);
+  }
+
+  to {
+    clip-path: circle(110% at 50% 45%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -155,15 +557,25 @@ body {
     scroll-behavior: auto;
   }
 
-  .reveal-on-scroll {
-    transform: none !important;
-    transition: opacity 0.4s ease !important;
+  .hero-ring::after,
+  .orbit::after {
+    animation: none;
   }
-  .line-reveal {
-    transition: none !important;
-    transform: scaleX(1) !important;
+
+  .inside,
+  .inside[data-open="true"] {
+    transition: none;
   }
-  .accent-underline-hover::after {
-    transition: none !important;
+
+  /* No moving lens: show half the portrait as glass instead. */
+  .lens {
+    width: 50cqw;
+    height: 100cqh;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .reticle[data-ready="true"] {
+    display: none;
   }
 }

@@ -1,70 +1,69 @@
 import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const SITE_TITLE = "Ubai Kamran — AI/ML Engineer";
-const SITE_DESCRIPTION =
-  "AI/ML Engineer building RAG pipelines and LLM applications. BS Artificial Intelligence @ UET Lahore.";
-const SITE_URL = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL ??
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://ubai-mughal-portfollio.vercel.app")
-);
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: SITE_URL,
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  keywords: ["Ubai Kamran", "AI Engineer", "Machine Learning", "RAG Pipelines", "LLM Applications", "Portfolio"],
-  authors: [{ name: "Ubai Kamran" }],
+  metadataBase: new URL(SITE.url),
+  title: SITE.title,
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Ubai Kamran",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    title: SITE.title,
+    description: SITE.description,
+    url: "/",
+    siteName: SITE.name,
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
-    images: ["/og-image.png"],
+    title: SITE.title,
+    description: SITE.description,
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#edf5ff",
+  themeColor: "#bbc6d8",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: "AI/ML Engineer",
+  email: `mailto:${SITE.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Engineering and Technology, Lahore",
+  },
+  sameAs: [SITE.github, SITE.linkedin],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,300..900;1,300..900&family=Fragment+Mono:ital@0;1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-paper text-ink antialiased selection:bg-tech-blue/20 selection:text-ink font-sans">
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
       </body>
     </html>
   );

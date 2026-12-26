@@ -1,37 +1,30 @@
 import type { Config } from "tailwindcss";
 
+/* The palette is sampled from the hero portrait, used roughly 60/30/10:
+   paper and mist for most surfaces, ink and wall for the supporting ones,
+   hoodie red for the contact section, main buttons and link underlines. */
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
   theme: {
     extend: {
+      screens: {
+        nav: "1100px",
+        wide: { raw: "(min-width: 640px) and (orientation: landscape)" },
+      },
       colors: {
-        paper: "#edf5ff",
-        ink: {
-          DEFAULT: "#0a0f18",
-          muted: "#475569",
-          faint: "#8a99ad",
-        },
-        gridline: "rgba(165, 195, 225, 0.35)",
-        gridlineDark: "rgba(120, 160, 200, 0.45)",
-        tech: {
-          blue: "#2540e8",
-          cyan: "#0284c7",
-        }
+        wall: "#bbc6d8",
+        mist: "#e6ebf3",
+        paper: "#f7f9fc",
+        ink: "#151a2d",
+        slate: "#465069",
+        hoodie: "#c70f1f",
       },
       fontFamily: {
-        sans: ["var(--font-albert)", "'Albert Sans'", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "'Fragment Mono'", "ui-monospace", "monospace"],
+        sans: ["var(--font-archivo)", "system-ui", "sans-serif"],
       },
       transitionTimingFunction: {
-        editorial: "cubic-bezier(0.16, 1, 0.3, 1)",
+        lens: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
-      animation: {
-        "spin-slow": "spin 45s linear infinite",
-      }
     },
   },
   plugins: [],

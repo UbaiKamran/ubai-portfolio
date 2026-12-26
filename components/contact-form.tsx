@@ -9,7 +9,7 @@ const ACCESS_KEY = "a96d7863-ee1d-47fd-bb02-6938c4a1e5c7";
 const SUCCESS_VISIBLE_MS = 4500;
 
 const INPUT_CLASS =
-  "w-full px-5 py-3 rounded-full bg-white border border-[#0a0f18]/15 font-sans text-sm text-[#0a0f18] placeholder:text-[#607d9b]/70 outline-none transition-colors duration-200 focus:border-[#2540e8]";
+  "w-full px-4 py-3 rounded-lg bg-white border border-ink/50 text-base text-ink outline-none transition-colors duration-200 focus:border-ink focus:ring-2 focus:ring-ink aria-[invalid=true]:border-hoodie";
 
 export function ContactForm() {
   const [name, setName] = useState("");
@@ -96,7 +96,7 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mb-8 sm:mb-10 max-w-[54ch]">
+    <form onSubmit={handleSubmit} noValidate className="w-full">
       <input type="hidden" name="access_key" value={ACCESS_KEY} readOnly />
       <input
         type="checkbox"
@@ -108,17 +108,18 @@ export function ContactForm() {
         aria-hidden="true"
       />
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div>
           <label
             htmlFor="contact-name"
-            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+            className="block text-base font-semibold mb-1.5"
           >
             Name
           </label>
           <input
             id="contact-name"
             name="name"
+            autoComplete="name"
             type="text"
             value={name}
             onChange={(e) => {
@@ -130,7 +131,7 @@ export function ContactForm() {
             aria-describedby={fieldErrors.name ? "contact-name-error" : undefined}
           />
           {fieldErrors.name && (
-            <p id="contact-name-error" className="mt-1.5 font-mono text-[10px] text-red-600">
+            <p id="contact-name-error" className="mt-1.5 text-base font-medium text-hoodie">
               {fieldErrors.name}
             </p>
           )}
@@ -139,13 +140,14 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-email"
-            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+            className="block text-base font-semibold mb-1.5"
           >
             Email
           </label>
           <input
             id="contact-email"
             name="email"
+            autoComplete="email"
             type="email"
             value={email}
             onChange={(e) => {
@@ -157,7 +159,7 @@ export function ContactForm() {
             aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
           />
           {fieldErrors.email && (
-            <p id="contact-email-error" className="mt-1.5 font-mono text-[10px] text-red-600">
+            <p id="contact-email-error" className="mt-1.5 text-base font-medium text-hoodie">
               {fieldErrors.email}
             </p>
           )}
@@ -166,7 +168,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-message"
-            className="block font-mono text-[9px] uppercase tracking-[0.22em] text-[#607d9b] font-semibold mb-1.5"
+            className="block text-base font-semibold mb-1.5"
           >
             Message
           </label>
@@ -179,35 +181,35 @@ export function ContactForm() {
               setMessage(e.target.value);
               if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: undefined }));
             }}
-            className={`${INPUT_CLASS} rounded-2xl resize-y min-h-[120px]`}
+            className={`${INPUT_CLASS} resize-y min-h-[9rem]`}
             aria-invalid={!!fieldErrors.message}
             aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
           />
           {fieldErrors.message && (
-            <p id="contact-message-error" className="mt-1.5 font-mono text-[10px] text-red-600">
+            <p id="contact-message-error" className="mt-1.5 text-base font-medium text-hoodie">
               {fieldErrors.message}
             </p>
           )}
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4">
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#2540e8] hover:bg-[#1e34d0] disabled:opacity-70 disabled:cursor-not-allowed text-white font-mono text-xs uppercase tracking-wider shadow-[0_8px_24px_rgba(37,64,232,0.28)] hover:shadow-[0_12px_32px_rgba(37,64,232,0.40)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+          className="btn btn-ink disabled:opacity-70 disabled:cursor-not-allowed"
         >
           {status === "sending" ? "Sending..." : "Send Message"}
         </button>
 
         {status === "success" && (
-          <p className="font-mono text-xs text-[#2540e8]" role="status">
+          <p className="text-base font-semibold" role="status">
             Message sent — I&apos;ll get back to you soon.
           </p>
         )}
 
         {status === "error" && (
-          <p className="font-mono text-xs text-red-600" role="alert">
+          <p className="text-base font-medium text-hoodie" role="alert">
             {errorMessage}
           </p>
         )}
