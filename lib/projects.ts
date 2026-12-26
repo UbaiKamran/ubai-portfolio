@@ -33,6 +33,54 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    title: "Lead Capture Chatbot",
+    description:
+      "A website chatbot that answers customers from the business’s own documents and shows the source. When someone wants a visit, it takes their details, scores the lead and drafts a follow-up for the owner. The dental clinic in the demo is invented.",
+    stack: "Python, FastAPI, ChromaDB, Groq, JavaScript",
+    image: {
+      src: "/images/work/lead-chatbot.webp",
+      alt: "The demo dental clinic’s home page, with a box for asking about a treatment, price or opening time",
+    },
+    inside: {
+      heading: "What keeps it honest",
+      ordered: false,
+      points: [
+        "A reply is held back if it has no source, or quotes a price that isn’t in the documents.",
+        "Code runs the lead questions, not the AI. Nothing is saved until the visitor agrees.",
+        "The phone number and email given for a booking never go to the AI provider.",
+        "The AI can’t see saved leads, so no chat message can trick it into revealing them.",
+      ],
+    },
+    links: [
+      { label: "Try the live demo", href: "https://lead-chatbot-six.vercel.app" },
+      { label: "View code", href: "https://github.com/UbaiKamran/lead-chatbot" },
+    ],
+  },
+  {
+    title: "Dr. Leaf",
+    description:
+      "Upload a photo of a tomato or potato leaf and it tells you whether the leaf is healthy or which disease it most likely has. It got 98.5% of 3,633 unseen test photos right, using classical machine learning instead of a neural network.",
+    stack: "Python, scikit-learn, OpenCV, FastAPI",
+    image: {
+      src: "/images/work/dr-leaf.webp",
+      alt: "Dr. Leaf’s result for a spotted potato leaf: diseased, most likely early blight",
+    },
+    inside: {
+      heading: "How it reads a leaf",
+      ordered: true,
+      points: [
+        "It measures 1,198 colour and texture values in the photo.",
+        "A support vector machine, trained on 14,530 leaves, compares them with 11 diseases and healthy leaves. It beat Random Forest and KNN.",
+        "You see the likeliest diseases with a confidence for each, what to look for and what to do.",
+        "It works on single leaves against a plain background. Photos taken in the field are still too hard, and it nearly always answers “Not sure”.",
+      ],
+    },
+    links: [
+      { label: "Try the live demo", href: "https://plant-disease-detection-hazel.vercel.app" },
+      { label: "View code", href: "https://github.com/UbaiKamran/Plant-Disease-Detection" },
+    ],
+  },
+  {
     title: "QueueLess",
     description:
       "Queue management for banks, hospitals and universities. One tap gets you a ticket, then you can wait anywhere and watch your place on your phone. It began as a two-hour prototype by team We4 at the Cloud Forge AI Hackathon ’26.",
@@ -83,7 +131,7 @@ export const FEATURED: FeaturedProject[] = [
   {
     title: "J.A.R.V.I.S",
     description:
-      "A voice assistant that runs on your own computer. Say its name and ask: it opens apps, plays music, reads the news and weather, keeps notes and reminders, and holds a conversation. This is version 2, rebuilt from my first-semester project.",
+      "A voice assistant for the web and your own computer. Say its name and ask: it plays music, reads the news and weather, and keeps notes and reminders. Installed on Windows, it opens your apps too. This is version 2, rebuilt from my first-semester project.",
     stack: "Python, FastAPI, JavaScript, Gemini, Groq",
     image: {
       src: "/images/work/jarvis.webp",
@@ -99,7 +147,10 @@ export const FEATURED: FeaturedProject[] = [
         "If one AI service fails or hits its limit, the next takes over, and is told what has already been done.",
       ],
     },
-    links: [{ label: "View on GitHub", href: "https://github.com/UbaiKamran/J.A.R.V.I.S" }],
+    links: [
+      { label: "Try it online", href: "https://myjarviss.vercel.app" },
+      { label: "View code", href: "https://github.com/UbaiKamran/J.A.R.V.I.S" },
+    ],
   },
 ];
 
@@ -111,16 +162,22 @@ export interface SmallProject {
 
 export const MORE: SmallProject[] = [
   {
+    title: "AI Business Chatbot",
+    description:
+      "One server that runs website chatbots for several businesses, each with its own documents, colours and leads. It replies in the customer’s language and lists the questions it couldn’t answer.",
+    link: { label: "View code", href: "https://github.com/UbaiKamran/Business-Chatbot" },
+  },
+  {
     title: "EyeScan AI",
     description:
       "A convolutional network pipeline for eye conditions, from image upload to prediction, built during my internship at NCAI. The public repo holds the pipeline, not trained weights.",
     link: { label: "View code", href: "https://github.com/UbaiKamran/Eye-Scan-Ai" },
   },
   {
-    title: "AI Web Scraper",
+    title: "Web Scraper 2.0",
     description:
-      "Give it a page and say what you want in plain English. Selenium loads it, BeautifulSoup strips it down, and a language model pulls out the fields.",
-    link: { label: "View code", href: "https://github.com/UbaiKamran/Web-Scraper" },
+      "Paste a web address and get a clean table to save as CSV, Excel or JSON. It finds products, posts and listings by itself, or you can connect an AI model and ask in plain English.",
+    link: { label: "Try the live demo", href: "https://web-scraper2.vercel.app" },
   },
   {
     title: "Mobile Price Predictor",
