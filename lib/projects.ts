@@ -14,8 +14,8 @@ export const FEATURED: FeaturedProject[] = [
       "Ask about UET Lahore’s 251-page undergraduate prospectus and get an answer with its section and page number. If the prospectus doesn’t say, neither does the bot. It took more than 50 questions in its first 24 hours.",
     stack: "Python, ChromaDB, Sentence-Transformers, Groq, Streamlit",
     image: {
-      src: "/images/work/uet-rag.webp",
-      alt: "The assistant answers a question about Computer Science programmes, with a section and page number after each one",
+      src: "/images/work/uet-guidance.webp",
+      alt: "The chatbot’s opening screen: “Ask the UET prospectus anything”, above a ruler that marks the prospectus’s 251 pages by section",
     },
     inside: {
       heading: "How a question becomes an answer",
