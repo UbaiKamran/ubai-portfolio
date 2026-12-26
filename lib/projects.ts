@@ -83,8 +83,8 @@ export const FEATURED: FeaturedProject[] = [
   {
     title: "J.A.R.V.I.S",
     description:
-      "A voice assistant that wakes on its name, opens sites, plays music and reads the news. Anything it doesn’t recognise goes to a language model.",
-    stack: "Python, SpeechRecognition, pyttsx3, OpenRouter",
+      "A voice assistant that runs on your own computer. Say its name and ask: it opens apps, plays music, reads the news and weather, keeps notes and reminders, and holds a conversation. This is version 2, rebuilt from my first-semester project.",
+    stack: "Python, FastAPI, JavaScript, Gemini, Groq",
     image: {
       src: "/images/work/jarvis.webp",
       alt: "Illustration of a voice ring around the words: Say “Jarvis”",
@@ -93,10 +93,10 @@ export const FEATURED: FeaturedProject[] = [
       heading: "What happens when you speak",
       ordered: true,
       points: [
-        "It listens in short bursts for one word: Jarvis.",
-        "It answers, then listens again for your command and turns it into text.",
-        "Commands it knows, such as opening a site, playing a song or reading headlines, run straight away.",
-        "Anything else goes to a language model, and the reply is spoken back to you.",
+        "The browser listens for its name and takes the request in the same breath: “Jarvis, open YouTube.”",
+        "Common requests, such as a song, a sum or the weather, run straight away without AI.",
+        "Anything else goes to a language model, which can use the same skills to get it done.",
+        "If one AI service fails or hits its limit, the next takes over, and is told what has already been done.",
       ],
     },
     links: [{ label: "View on GitHub", href: "https://github.com/UbaiKamran/J.A.R.V.I.S" }],
