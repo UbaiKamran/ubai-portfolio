@@ -1,4 +1,5 @@
 export interface Certificate {
+  id: string;
   title: string;
   issuer: string;
   date: string;
@@ -10,6 +11,7 @@ export interface Certificate {
 
 export const CERTIFICATES: Certificate[] = [
   {
+    id: "cert-ibm",
     title: "Generative AI: Introduction and Applications",
     issuer: "IBM, through Coursera",
     date: "July 2026",
@@ -24,6 +26,7 @@ export const CERTIFICATES: Certificate[] = [
     verify: { href: "https://coursera.org/verify/NCAFVV6Y56GA", label: "Verify on Coursera" },
   },
   {
+    id: "cert-ncai",
     title: "Artificial Intelligence internship",
     issuer: "National Centre of Artificial Intelligence (NCAI), UET Lahore",
     date: "January to March 2026",
