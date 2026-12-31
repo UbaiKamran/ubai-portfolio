@@ -20,10 +20,10 @@ export function Title({ id, children }: { id: string; children: string }) {
 }
 
 /** Text that darkens word by word as the reader scrolls through it. */
-export function ScrollText({ children, className = "" }: { children: string; className?: string }) {
+export function ScrollText({ id, children }: { id?: string; children: string }) {
   const words = children.split(" ");
   return (
-    <p className={`scroll-text ${className}`}>
+    <p id={id} className="scroll-text">
       {words.map((word, i) => (
         <span key={i} style={at({ "--n": i / words.length })}>
           {word}{" "}

@@ -7,7 +7,7 @@ import type { Certificate } from "@/lib/certificates";
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 /** Click to view the certificate full size. Without JavaScript the link opens the file itself. */
-export function CertificateCard({ title, issuer, date, note, image, file, verify }: Certificate) {
+export function CertificateCard({ id, title, issuer, date, note, image, file, verify }: Certificate) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
@@ -21,7 +21,7 @@ export function CertificateCard({ title, issuer, date, note, image, file, verify
   };
 
   return (
-    <article className="certificate">
+    <article id={id} className="certificate">
       {/* The button below does the same job, so keyboards and screen readers skip this one. */}
       <a href={file.href} onClick={open} tabIndex={-1} aria-hidden="true" data-reveal="mat" className="mat">
         <span className="sheet">

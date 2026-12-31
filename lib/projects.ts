@@ -1,4 +1,10 @@
 export interface FeaturedProject {
+  /** Used in the page's links, such as #work-dr-leaf. */
+  slug: string;
+  /** Name in the project index beside the pictures. */
+  short: string;
+  /** Section background while this project is on screen. */
+  tint: string;
   title: string;
   description: string;
   stack: string;
@@ -9,9 +15,12 @@ export interface FeaturedProject {
 
 export const FEATURED: FeaturedProject[] = [
   {
+    slug: "uet-rag",
+    short: "UET RAG",
+    tint: "#e6ebf3",
     title: "UET RAG Assistant",
     description:
-      "Ask about UET Lahore’s 251-page undergraduate prospectus and get an answer with its section and page number. If the prospectus doesn’t say, neither does the bot. It took more than 50 questions in its first 24 hours.",
+      "Ask about UET Lahore’s 251-page undergraduate prospectus in English, Urdu or Roman Urdu and get an answer with its page number. If the prospectus doesn’t cover it, the bot is told to say so. It took more than 50 questions in its first 24 hours.",
     stack: "Python, ChromaDB, Sentence-Transformers, Groq, Streamlit",
     image: {
       src: "/images/work/uet-guidance.webp",
@@ -21,10 +30,11 @@ export const FEATURED: FeaturedProject[] = [
       heading: "How a question becomes an answer",
       ordered: true,
       points: [
-        "The prospectus is split along its own headings, so each passage stays on one topic.",
-        "ChromaDB finds the closest passages. Ones that match the department or programme you named move up.",
-        "The best five go to a language model with one rule: use nothing else.",
-        "Every claim comes back with its section and page. If two pages disagree, it shows you both.",
+        "The prospectus is split by campus and section, so each passage stays on one topic.",
+        "Your question is searched two ways, by meaning and by exact words, and the two lists are merged.",
+        "A second model re-ranks the results, and only the best go to the language model.",
+        "The answer cites its pages, and you can open the exact passages behind it.",
+        "On 20 test questions kept aside, this search found the right passage for 19. The version before it found 11.",
       ],
     },
     links: [
@@ -33,6 +43,9 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "lead-chatbot",
+    short: "Lead chatbot",
+    tint: "#d6eae0",
     title: "Lead Capture Chatbot",
     description:
       "A website chatbot that answers customers from the business’s own documents and shows the source. When someone wants a visit, it takes their details, scores the lead and drafts a follow-up for the owner. The dental clinic in the demo is invented.",
@@ -57,6 +70,9 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "dr-leaf",
+    short: "Dr. Leaf",
+    tint: "#e9e1e9",
     title: "Dr. Leaf",
     description:
       "Upload a photo of a tomato or potato leaf and it tells you whether the leaf is healthy or which disease it most likely has. It got 98.5% of 3,633 unseen test photos right, using classical machine learning instead of a neural network.",
@@ -81,6 +97,9 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "queueless",
+    short: "QueueLess",
+    tint: "#dfe4fb",
     title: "QueueLess",
     description:
       "Queue management for banks, hospitals and universities. One tap gets you a ticket, then you can wait anywhere and watch your place on your phone. It began as a two-hour prototype by team We4 at the Cloud Forge AI Hackathon ’26.",
@@ -105,6 +124,9 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "metro-pos",
+    short: "Metro POS",
+    tint: "#f5ecdc",
     title: "Metro POS",
     description:
       "Point of sale, stock and accounts for retail shops in one web app. Scan, sell and print the receipt, then see profit, credit and low stock on the dashboard. Admins and cashiers each get their own access.",
@@ -129,6 +151,9 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "jarvis",
+    short: "Jarvis",
+    tint: "#d8deec",
     title: "J.A.R.V.I.S",
     description:
       "A voice assistant for the web and your own computer. Say its name and ask: it plays music, reads the news and weather, and keeps notes and reminders. Installed on Windows, it opens your apps too. This is version 2, rebuilt from my first-semester project.",
@@ -155,6 +180,7 @@ export const FEATURED: FeaturedProject[] = [
 ];
 
 export interface SmallProject {
+  slug: string;
   title: string;
   description: string;
   link: { label: string; href: string };
@@ -162,29 +188,34 @@ export interface SmallProject {
 
 export const MORE: SmallProject[] = [
   {
+    slug: "business-chatbot",
     title: "AI Business Chatbot",
     description:
       "One server that runs website chatbots for several businesses, each with its own documents, colours and leads. It replies in the customer’s language and lists the questions it couldn’t answer.",
     link: { label: "View code", href: "https://github.com/UbaiKamran/Business-Chatbot" },
   },
   {
+    slug: "eyescan",
     title: "EyeScan AI",
     description:
       "A convolutional network pipeline for eye conditions, from image upload to prediction, built during my internship at NCAI. The public repo holds the pipeline, not trained weights.",
     link: { label: "View code", href: "https://github.com/UbaiKamran/Eye-Scan-Ai" },
   },
   {
+    slug: "web-scraper",
     title: "Web Scraper 2.0",
     description:
       "Paste a web address and get a clean table to save as CSV, Excel or JSON. It finds products, posts and listings by itself, or you can connect an AI model and ask in plain English.",
     link: { label: "Try the live demo", href: "https://web-scraper2.vercel.app" },
   },
   {
+    slug: "price-predictor",
     title: "Mobile Price Predictor",
     description: "Estimates a phone’s price from its specifications, using ridge regression on a Kaggle dataset.",
     link: { label: "Try the live demo", href: "https://mobile-price-predictor-4fucwpygpvk2psqvr3nztw.streamlit.app/" },
   },
   {
+    slug: "whatsapp-bot",
     title: "WhatsApp support bot",
     description: "Customer support for restaurants and hotels, built on the Meta Cloud API, FastAPI and Groq.",
     link: { label: "Ask me about it", href: "#contact" },
