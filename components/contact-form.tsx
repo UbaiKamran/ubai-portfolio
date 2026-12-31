@@ -199,12 +199,12 @@ export function ContactForm() {
           disabled={status === "sending"}
           className="btn btn-ink disabled:opacity-70 disabled:cursor-not-allowed"
         >
-          {status === "sending" ? "Sending..." : "Send Message"}
+          {status === "sending" ? "Sending..." : "Send message"}
         </button>
 
         {status === "success" && (
           <p className="text-base font-semibold" role="status">
-            Message sent — I&apos;ll get back to you soon.
+            Message sent. I&apos;ll get back to you soon.
           </p>
         )}
 

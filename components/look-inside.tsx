@@ -1,18 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { FeaturedProject } from "@/lib/projects";
+import { OPEN_INSIDE } from "@/lib/spotlight";
 
 /** A screenshot that opens, lens-style, to show how the project works. */
-type Props = Pick<FeaturedProject, "title" | "image" | "inside"> & { link: FeaturedProject["links"][number] };
+type Props = Pick<FeaturedProject, "slug" | "title" | "image" | "inside"> & { link: FeaturedProject["links"][number] };
 
-export function LookInside({ title, image, inside, link }: Props) {
+export function LookInside({ slug, title, image, inside, link }: Props) {
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState({ x: "50%", y: "100%" });
   const frameRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const List = inside.ordered ? "ol" : "ul";
+
+  // "Ask this page" opens this view when the answer is behind the button.
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === slug) setOpen(true);
+    };
+    window.addEventListener(OPEN_INSIDE, onOpen);
+    return () => window.removeEventListener(OPEN_INSIDE, onOpen);
+  }, [slug]);
 
   const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     const frame = frameRef.current?.getBoundingClientRect();
@@ -40,7 +50,7 @@ export function LookInside({ title, image, inside, link }: Props) {
           src={image.src}
           alt={image.alt}
           fill
-          sizes="(min-width: 1344px) 740px, (min-width: 1024px) 56vw, 100vw"
+          sizes="(min-width: 1344px) 740px, (min-width: 1024px) 57vw, 100vw"
           className="object-cover object-top transition-transform duration-700 ease-lens group-hover:scale-[1.03]"
         />
       </a>
