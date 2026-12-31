@@ -240,6 +240,297 @@
   transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
 }
 
+/* ------------------------------------------------------------- Ask this page */
+@media (scripting: none) {
+  .needs-scripts {
+    display: none;
+  }
+}
+
+.ask-input {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0 0.75rem;
+  border: 0;
+  border-bottom: 3px solid #151a2d;
+  border-radius: 0;
+  background: transparent;
+  color: #151a2d;
+  font-size: clamp(1.4375rem, 4.4vw, 3.5rem);
+  font-weight: 620;
+  font-stretch: 110%;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.ask-input:focus {
+  border-color: #c70f1f;
+}
+
+.ask-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.3em;
+  cursor: pointer;
+  background: linear-gradient(#151a2d, #151a2d) center / 100% 3px no-repeat,
+    linear-gradient(#151a2d, #151a2d) center / 3px 100% no-repeat;
+  rotate: 45deg;
+}
+
+.suggestion {
+  text-decoration: underline;
+  text-decoration-color: rgba(21, 26, 45, 0.35);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s;
+}
+
+.suggestion:hover,
+.suggestion[aria-pressed="true"] {
+  text-decoration-color: #c70f1f;
+}
+
+/* One bar per passage. Only transforms change, so typing stays smooth. */
+.bars-frame {
+  container-type: inline-size;
+}
+
+.bars {
+  display: flex;
+  gap: clamp(1px, 0.4cqw, 5px);
+  height: 7.5rem;
+  border-bottom: 1px solid #151a2d;
+}
+
+.bars span {
+  flex: 1;
+  background: #151a2d;
+  transform: scaleY(calc(0.05 + var(--s) * 0.95));
+  transform-origin: bottom;
+  opacity: calc(0.4 + var(--s) * 0.6);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+  transition-delay: calc(var(--i) * 6ms);
+}
+
+.bars span[data-best] {
+  background: #c70f1f;
+}
+
+/* Slides along under the best bar. At 0 it hangs from its left edge and at 100 from
+   its right, so it never leaves the frame. */
+.bars-pin {
+  width: max-content;
+  max-width: 100%;
+  min-height: 1.65em;
+  margin-top: 0.4rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(calc(var(--x) * 1cqw - var(--x) * 1%));
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+
+.bars-pin[data-on] {
+  opacity: 1;
+}
+
+mark {
+  background: linear-gradient(#c70f1f, #c70f1f) 0 100% / 100% 0.1em no-repeat;
+  color: inherit;
+}
+
+/* A lens that closes around the passage someone asked to see. */
+.spotlight {
+  position: fixed;
+  z-index: 60;
+  border: 2px solid #fff;
+  border-radius: 2rem;
+  box-shadow: 0 0 0 100vmax rgba(21, 26, 45, 0.62);
+  pointer-events: none;
+  animation: spotlight 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes spotlight {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+
+  35%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes spotlight-still {
+  from,
+  75% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------- Skills */
+.skill {
+  text-decoration: underline;
+  text-decoration-color: #bbc6d8;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.skill:hover,
+.skill[aria-expanded="true"] {
+  color: #151a2d;
+  text-decoration-color: #c70f1f;
+}
+
+.places {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.5s;
+}
+
+.places[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
+}
+
+.places > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* -------------------------------------------------------------- Featured work */
+.work {
+  background: #e6ebf3;
+}
+
+.work-index {
+  display: none;
+}
+
+.work-copy {
+  padding: 1.75rem 0 5rem;
+  /* Links to a project land on its picture, which sits above the text. */
+  scroll-margin-top: calc(62.5vw + 5rem);
+}
+
+.work-copy:last-child {
+  padding-bottom: 0;
+}
+
+/* With room to spare, all six pictures share one pinned frame while the text scrolls.
+   They sit in the same grid cell, which spans every row, so each is sticky for the
+   whole list. WorkStage marks the one to show. */
+@media (scripting: enabled) and (min-width: 1024px) and (min-height: 600px) {
+  .work {
+    background: var(--tint, #e6ebf3);
+    transition: background-color 0.9s;
+  }
+
+  .work-grid {
+    --top: max(8.5rem, calc(50svh - 13.5rem));
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-rows: repeat(6, auto);
+    column-gap: 3.5rem;
+  }
+
+  .work-index,
+  .work-picture {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    position: sticky;
+  }
+
+  .work-index {
+    display: block;
+    top: calc(var(--top) - 3.5rem);
+    z-index: 4;
+  }
+
+  .work-index ul {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+  }
+
+  .work-index a {
+    position: relative;
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .work-index a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.25rem;
+    height: 2px;
+    background: #c70f1f;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .work-index a:hover::after,
+  .work-index a[aria-current]::after {
+    transform: none;
+  }
+
+  .work-picture {
+    top: var(--top);
+    margin-top: 3.5rem;
+    z-index: 1;
+    visibility: hidden;
+    transition: visibility 0s 1s;
+  }
+
+  .work-picture[data-before] {
+    z-index: 2;
+  }
+
+  .work-picture[data-active] {
+    z-index: 3;
+    visibility: visible;
+    transition: none;
+  }
+
+  .work-copy {
+    grid-column: 2;
+    grid-row: var(--row);
+    display: flex;
+    min-height: 88svh;
+    align-items: center;
+    padding: 0;
+    scroll-margin-top: 6svh;
+  }
+
+  /* The first text starts level with the frame, the last one ends with it. */
+  .work-copy:nth-of-type(1) {
+    min-height: calc(44svh + 17rem);
+  }
+}
+
 /* -------------------------------------------------------------- Scroll motion
    Hidden starting states apply only when scripts run and motion is welcome,
    so the page is always readable without either. */
@@ -258,6 +549,11 @@
   border: 1px dashed currentColor;
   border-radius: 50%;
   animation: ring 60s linear infinite;
+}
+
+/* Set by RevealObserver while a ring is off screen. */
+[data-offscreen]::after {
+  animation-play-state: paused;
 }
 
 .rule {
@@ -331,14 +627,13 @@
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  /* Default: comes into focus, like a lens finding its subject. */
+  /* Opacity and transform only: the graphics card handles both without repainting. */
   [data-reveal=""],
   [data-reveal="true"],
   [data-reveal="stop"] {
     opacity: 0;
-    filter: blur(10px);
-    transform: translateY(1.5rem);
-    transition: opacity 0.9s, filter 0.9s, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(1.25rem);
+    transition: opacity 0.7s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   [data-reveal="stop"] {
@@ -356,11 +651,17 @@
     transition: transform 1s calc(var(--i) * 70ms) cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Pictures open through a round lens. */
+  /* Pictures open through a round lens. The circle is written as a rounded inset
+     because browsers draw that far faster than circle().
+     7.505cqw and 62.54cqw equal circle(9%) and circle(75%) on a 16:10 picture. */
+  [data-reveal="lens"] {
+    container-type: inline-size;
+  }
+
   [data-reveal="lens"] > * {
-    clip-path: circle(9% at 50% 50%);
+    clip-path: inset(calc(50% - 7.505cqw) round 7.505cqw);
     scale: 0.94;
-    transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.15, 1), scale 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: scale 1.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   [data-reveal="row"]::before,
@@ -376,15 +677,13 @@
 
   [data-reveal="row"] .focus-in {
     opacity: 0;
-    filter: blur(8px);
-    transition: opacity 0.6s calc(0.2s + var(--i) * 60ms), filter 0.6s calc(0.2s + var(--i) * 60ms);
+    transition: opacity 0.6s calc(0.2s + var(--i) * 60ms);
   }
 
   [data-reveal][data-shown],
   [data-reveal][data-shown] .focus-in,
   [data-reveal="row"][data-shown] > * {
     opacity: 1;
-    filter: none;
     transform: none;
   }
 
@@ -399,8 +698,28 @@
   }
 
   [data-reveal="lens"][data-shown] > * {
-    clip-path: circle(75% at 50% 50%);
+    clip-path: none;
     scale: 1;
+    animation: picture-open 1.3s cubic-bezier(0.6, 0, 0.15, 1);
+  }
+
+  /* In the pinned frame the lens opens each time a project takes its turn. */
+  @media (min-width: 1024px) and (min-height: 600px) {
+    .work-picture[data-shown]:not([data-active]) > * {
+      animation: none;
+    }
+
+    .work-picture[data-shown][data-active] > * {
+      animation-duration: 1s;
+    }
+  }
+
+  .answer {
+    animation: answer-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .places-in {
+    animation: fade-in 0.4s;
   }
 
   /* Certificates slide up into their mats. */
@@ -440,6 +759,23 @@
       animation: drift linear both;
       animation-timeline: view(block);
     }
+  }
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes picture-open {
+  from {
+    clip-path: inset(calc(50% - 7.505cqw) round 7.505cqw);
+  }
+
+  to {
+    clip-path: inset(calc(50% - 62.54cqw) round 62.54cqw);
   }
 }
 
@@ -563,8 +899,18 @@ html:has(dialog[open]) {
   }
 
   .inside,
-  .inside[data-open="true"] {
+  .inside[data-open="true"],
+  .places,
+  .places[data-open],
+  .bars span,
+  .bars-pin,
+  .work-picture,
+  .work-index a::after {
     transition: none;
+  }
+
+  .spotlight {
+    animation-name: spotlight-still;
   }
 
   /* No moving lens: show half the portrait as glass instead. */
